@@ -52,7 +52,8 @@ mods/modName/scripts/states/MyMenu.lua
 
 ### Modifying a Menu
 
-Not supported. The base menus are written in HScript. If you need to modify existing menus, use HScript.
+Direct modification is not supported since the base menus are written in HScript.
+**Workaround:** you can overwrite menus in Lua by creating an empty `.hx` file with the same name as the base menu and then adding your `.lua` script. Both will run together.
 
 ### Accessing a Menu
 
@@ -64,7 +65,9 @@ switchState('funkin.states.CustomState', {'ScriptName'})
 
 ---
 
-This separation lets you pick the right scripting language depending on your use case:
+## Notes
 
-* **HScript** = create + modify menus
-* **Lua** = create menus only
+* **HScript** = create and modify menus
+* **Lua** = create menus only, but menus can be overwritten with the `.hx` + `.lua` method
+
+---
