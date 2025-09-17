@@ -5,7 +5,7 @@
 </h1>
 
 <h2 align="center">
-    "If Psych was so good, why wasn’t there a Psych 2?" [WIP]
+    "If Psych was so good, why wasn’t there a Psych 2?"
 </h2>
 
 Despite being based on it, modding in ALE Psych is not the same as in Psych, so here we will leave a series of things that may be useful.
