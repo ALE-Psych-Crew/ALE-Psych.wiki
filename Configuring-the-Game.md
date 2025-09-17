@@ -1,68 +1,118 @@
+Got it. Here’s a developer-oriented rewrite. Focus is on precision, usage context, and technical notes:
+
+---
+
 # Configuring the Game
 
-ALE Psych supports adding the file to the mod's root folder called `data.json`, which allows you to modify various aspects of the Engine.
+ALE Psych supports runtime configuration through a `data.json` file located in the root of your mod. This file overrides defaults in the Engine without requiring code changes.
 
-If you do not add a variable, it will retain the default value indicated.
+If a key is missing, the Engine falls back to its hardcoded default. Always specify only the keys you need.
 
-Over time, we will add more variables to make it easier to modify things. 
+Future releases may expand supported keys. Keep your configuration minimal to avoid breakage.
 
 ## Variables in `data.json`
 
-1. **developerMode** `(Bool = false)`: Allows access to the Engine Editors, the use of variables that will be seen right after this one, and the easy reloading of scripts.
-1. **mobileDebug** `(Bool = false)`: If enabled together with `developerMode`, it activates the variable `CoolVars.mobileControls`, which allows mobile controls to be tested even on desktop platforms. On mobile, this variable will always remain true.
-1. **scriptsHotReloading** `(Bool = false)`: If enabled together with `developerMode`, it allows the engine to detect when the code of a menu is changed and automatically reloads the menu. This option is only available on desktop platforms and may increase computer resource consumption.
+### Development and Debug
 
-1. **initialState** `(String = "TitleState")`: Determines which menu will be displayed first in the game.
-1. **freeplayState** `(String = "FreeplayState")`: Determines which menu the game will go to when a song ends and it is not in story mode.
-1. **storyMenuState** `(String = "StoryMenuState")`: Determines which menu the game will go to when a song ends and it is in story mode.
-1. **masterEditorMenu** `(String = "MasterEditorMenu")`: Determines which menu will open when attempting to access the editors from the Main Menu.
-1. **mainMenuState** `(String = "MainMenuState")`: Useful for determining which main menu several of the other menus mentioned above will go to when exiting them.
+* **developerMode** `(Bool, default = false)`
+  Enables developer features:
 
-1. **loadDefaultWeeks** `(Bool = true)`: Determines whether or not the base game weeks will be loaded into the Freeplay and Story Mode menus.
+  * Editor menus
+  * Hot reload system
+  * Debug variables (see below)
 
-1. **pauseSubState** `(String = “PauseSubState”)`: Determines which submenu the game will go to if you try to pause while playing a song.
-1. **gameOverScreen** `(String = “GameOverSubState”)`: Determines which submenu the game will go to when you lose during a song.
-1. **transition** `(String = “FadeTransition”)`: Determines which submenu the game will go to when you try to change menus with `CoolUtil.switchState`.
+* **mobileDebug** `(Bool, default = false)`
+  Only applies if `developerMode` is true.
+  Forces `CoolVars.mobileControls = true` on desktop. On mobile builds this is always true.
 
-1. **title** `(String = “Friday Night Funkin': ALE Psych”)`: Changes the title of the game window.
-1. **icon** `(String = “appIcon”)`: Changes the image that will be displayed in the game window. The image will be searched for in the game's root folder and must be in PNG format.
-1. **width** `(Int = 1280)`: Determines the width of the game window in pixels.
-1. **height** `(Int = 720)`: Determines the height of the game window in pixels. 
+* **scriptsHotReloading** `(Bool, default = false)`
+  Requires `developerMode = true`.
+  Monitors menu scripts and reloads them on change. Desktop only. Expect higher CPU and memory usage.
 
-1. **bpm** `(Float = 102.0)`: Determines the BPM at which most menus will run.
+### Menu Flow
 
-1. **discordID** `(String = “1309982575368077416”)`: Determines the Application ID that will be displayed in the “Playing” section of the Player's Discord profile.
+* **initialState** `(String, default = "TitleState")`
+  Entry point menu when the game launches.
 
-## Example
+* **freeplayState** `(String, default = "FreeplayState")`
+  Destination after a song ends outside of story mode.
 
-`mods/modName/data.json`
+* **storyMenuState** `(String, default = "StoryMenuState")`
+  Destination after a song ends in story mode.
+
+* **masterEditorMenu** `(String, default = "MasterEditorMenu")`
+  Menu invoked when selecting Editors from Main Menu.
+
+* **mainMenuState** `(String, default = "MainMenuState")`
+  Common fallback when exiting other menus.
+
+* **loadDefaultWeeks** `(Bool, default = true)`
+  Controls whether base game weeks are registered in Freeplay and Story Mode.
+
+### Substates
+
+* **pauseSubState** `(String, default = "PauseSubState")`
+  Substate loaded when pausing during gameplay.
+
+* **gameOverScreen** `(String, default = "GameOverSubState")`
+  Substate loaded when failing a song.
+
+* **transition** `(String, default = "FadeTransition")`
+  Transition handler when switching menus through `CoolUtil.switchState`.
+
+### Window and Presentation
+
+* **title** `(String, default = "Friday Night Funkin': ALE Psych")`
+  Window caption.
+
+* **icon** `(String, default = "appIcon")`
+  Window icon. Must exist as `appIcon.png` in the game root.
+
+* **width** `(Int, default = 1280)`
+  Window width in pixels.
+
+* **height** `(Int, default = 720)`
+  Window height in pixels.
+
+* **bpm** `(Float, default = 102.0)`
+  Tick rate for menu timing. Menus sync to this BPM.
+
+### Integration
+
+* **discordID** `(String, default = "1309982575368077416")`
+  Discord Rich Presence Application ID. Used in the “Playing” status.
+
+## Example File
+
+Path: `mods/modName/data.json`
 
 ```json
 {
-	"developerMode": false,
-	"mobileDebug": false,
-	"scriptsHotReloading": false,
+  "developerMode": true,
+  "scriptsHotReloading": true,
 
-	"initialState": "TitleState",
-	"freeplayState": "FreeplayState",
-	"storyMenuState": "StoryMenuState",
-	"masterEditorMenu": "MasterEditorMenu",
-	"mainMenuState": "MainMenuState",
+  "initialState": "TitleState",
+  "freeplayState": "FreeplayState",
+  "storyMenuState": "StoryMenuState",
+  "masterEditorMenu": "MasterEditorMenu",
+  "mainMenuState": "MainMenuState",
 
-	"loadDefaultWeeks": true,
+  "pauseSubState": "PauseSubState",
+  "gameOverScreen": "GameOverSubState",
+  "transition": "FadeTransition",
 
-	"pauseSubState": "PauseSubState",
-	"gameOverScreen": "GameOverSubState",
-	"transition": "FadeTransition",
+  "title": "Custom Mod",
+  "icon": "appIcon",
 
-	"title": "Friday Night Funkin': ALE Psych",
-	"icon": "appIcon",
+  "width": 1920,
+  "height": 1080,
 
-	"width": 1280,
-	"height": 720,
-    
-	"bpm": 102,
+  "bpm": 120,
 
-	"discordID": "1309982575368077416"
+  "discordID": "123456789012345678"
 }
 ```
+
+---
+
+Do you want me to also add **implementation notes** (e.g. which Haxe classes read these values and how they are applied at runtime)?
