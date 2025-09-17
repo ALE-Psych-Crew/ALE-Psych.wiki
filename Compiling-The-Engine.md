@@ -20,8 +20,4 @@ lime test windows
 
 Or use the included script:
 
-```
-
 [compile](compile.bat)
-
-```
