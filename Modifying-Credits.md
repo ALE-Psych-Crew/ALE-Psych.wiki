@@ -1,7 +1,3 @@
-Here’s a streamlined, developer-oriented rewrite of your page. It keeps the JSON structure intact but explains the purpose and constraints in terms that make sense for mod developers:
-
----
-
 # Modifying Credits
 
 The credits screen in ALE Psych is data-driven. Instead of editing source code, you define credits in a `credits.json` file.
