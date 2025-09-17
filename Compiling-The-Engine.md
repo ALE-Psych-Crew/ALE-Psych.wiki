@@ -1,9 +1,27 @@
 # Compiling the Engine
 
-##### It should be noted that the Engine is currently only available for Windows and Android
+The engine is currently supported on **Windows** and **Android** only.  
 
-1. Install the latest stable version of [Haxe](https://haxe.org/download/)
-1. Install [git](https://git-scm.com/downloads) and leave all installation options at their default settings
-1. Run the [install-haxelibs](setup/install-haxelibs.bat) script to install the necessary libraries
-1. Install Visual Studio. You can use the script that was created for this purpose: [windows-msvc](setup/windows-msvc.bat)
-1. Run `lime test windows` or use the script created for this purpose: [compile](compile.bat)
+## Requirements
+1. Install the latest stable version of [Haxe](https://haxe.org/download/)  
+2. Install [Git](https://git-scm.com/downloads) and leave all options at default  
+3. Run the [install-haxelibs](setup/install-haxelibs.bat) script to install required libraries  
+4. Install Visual Studio. You can also use the setup script: [windows-msvc](setup/windows-msvc.bat)  
+
+## Building
+
+To compile the engine, run:
+
+```
+
+lime test windows
+
+```
+
+Or use the included script:
+
+```
+
+compile.bat
+
+```
