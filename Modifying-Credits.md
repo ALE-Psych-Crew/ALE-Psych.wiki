@@ -73,7 +73,7 @@ Example:
 
 ## Example File
 
-A complete `credits.json` with multiple categories and members:
+A short verision of the complete `credits.json` with multiple categories and members:
 
 ```json
 {
