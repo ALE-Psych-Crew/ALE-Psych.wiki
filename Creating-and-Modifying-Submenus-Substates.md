@@ -1,36 +1,75 @@
+---
+
 # Creating and Modifying Submenus/Substates
 
-One of the main features of ALE Psych since its inception was to provide the ability to create and modify submenus without using source code. There are different ways to do this, depending on which language you prefer to use or what you want to do.
+ALE Psych lets you create new submenus (substates) or override existing ones without touching the engine source. Substates are used for overlays like pause screens, game over, and transitions.
+
+HScript supports both creation and modification. Lua supports creation only.
+
+---
 
 ## HScript
 
-### Creating a SubMenu
+### Creating a Submenu
 
-Creating a submenu is as simple as adding a script in `scripts/substates/`.
+Add a `.hx` script under `scripts/substates/`. The filename is used as the submenu’s identifier.
 
-Example: `mods/modName/scripts/substates/MySubMenu.hx`
+Example:
 
-### Modifying a SubMenu
+```
+mods/modName/scripts/substates/MySubMenu.hx
+```
 
-To modify one of the default submenus in the game, simply go to `assets/scripts/substates`, copy the script for the submenu you want to modify (which you can see from the FPS counter if you don't know which one it is), paste it into `mods/modName/scripts/substates`, and modify it as you wish.
+### Modifying a Submenu
 
+To override a built-in submenu:
 
-### Accessing a SubMenu
+1. Locate the script in `assets/scripts/substates`.
+2. Copy it into your mod’s `scripts/substates/`.
+3. Edit the copy. The engine loads your version instead of the default.
 
-Use the `CoolUtil.openSubState` function as follows: `CoolUtil.openSubState(new CustomSubState('ScriptName'))`
+Tip: The FPS counter shows the active submenu name for quick reference.
+
+### Accessing a Submenu
+
+Call `CoolUtil.openSubState`:
+
+```haxe
+CoolUtil.openSubState(new CustomSubState('ScriptName'));
+```
+
+---
 
 ## Lua
 
-### Creating a SubMenu
+### Creating a Submenu
 
-Creating a submenu is as simple as adding a script in `scripts/substates/`.
+Place a `.lua` script under `scripts/substates/`.
 
-Example: `mods/modName/scripts/substates/MySubMenu.lua`
+Example:
 
-### Modifying a SubMenu
+```
+mods/modName/scripts/substates/MySubMenu.lua
+```
 
-This feature is not available in Lua, as the Base Game SubMenus are written in HScript.
+### Modifying a Submenu
 
-### Accessing a SubMenu
+Not supported. Base submenus are written in HScript. Use HScript if you need overrides.
 
-Use the `openSubState` function as follows: `openSubState('funkin.substates.CustomSubState', {'ScriptName'})`
+### Accessing a Submenu
+
+Call `openSubState`:
+
+```lua
+openSubState('funkin.substates.CustomSubState', {'ScriptName'})
+```
+
+---
+
+## Developer Notes
+
+* Substates are managed on top of the active state. The parent state is paused until the submenu closes.
+* Use `close()` in HScript or `closeSubState()` in Lua to exit back to the parent state.
+* Heavy logic inside substates may impact performance, since both the substate and the underlying state update.
+
+---
