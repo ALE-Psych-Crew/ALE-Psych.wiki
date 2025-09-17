@@ -1,5 +1,3 @@
----
-
 # Creating and Modifying Submenus/Substates
 
 ALE Psych lets you create new submenus (substates) or override existing ones without touching the engine source. Substates are used for overlays like pause screens, game over, and transitions.
