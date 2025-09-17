@@ -1,7 +1,7 @@
 # Getting Started
 
 <h1 align="center">
-    <img src="art/githubLogo.png">
+    <img src="https://github.com/ALE-Psych-Crew/ALE-Psych/blob/main/art/githubLogo.png">
 </h1>
 
 <h2 align="center">
