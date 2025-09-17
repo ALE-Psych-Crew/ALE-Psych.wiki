@@ -2,7 +2,7 @@
 
 ALE Psych lets you create new submenus (substates) or override existing ones without touching the engine source. Substates are used for overlays like pause screens, game over, and transitions.
 
-HScript supports both creation and modification. Lua supports creation only.
+HScript supports both creation and modification. Lua supports creation only, but there is a workaround to overwrite existing substates.
 
 ---
 
@@ -52,7 +52,8 @@ mods/modName/scripts/substates/MySubMenu.lua
 
 ### Modifying a Submenu
 
-Not supported. Base submenus are written in HScript. Use HScript if you need overrides.
+Direct modification is not supported since the base substates are written in HScript.
+**Workaround:** you can overwrite substates in Lua by creating an empty `.hx` file with the same name as the base submenu and then adding your `.lua` script. Both will run together, giving Lua control.
 
 ### Accessing a Submenu
 
@@ -66,8 +67,6 @@ openSubState('funkin.substates.CustomSubState', {'ScriptName'})
 
 ## Developer Notes
 
-* Substates are managed on top of the active state. The parent state is paused until the submenu closes.
+* Substates run on top of the active state. The parent state is paused until the submenu closes.
 * Use `close()` in HScript or `closeSubState()` in Lua to exit back to the parent state.
-* Heavy logic inside substates may impact performance, since both the substate and the underlying state update.
-
----
+* Keep logic efficient. Both the substate and the parent state update while the substate is active.
