@@ -5,7 +5,7 @@ Despite being based on it, modding in ALE Psych is not the same as in Psych, so 
 ALE Psych does not have particularly stable editors, so it is recommended to use the Psych Engine 0.7.3 editors for now.
 
 ## Index
-1. [Compiling the Engine](BUILD.md)
+1. [Compiling The Engine](Compiling-The-Engine)
 1. [Using Engine Shortcuts](SHORTCUTS.md)
 1. [Configuring the Game](CONFIGURATION.md)
 1. [Adding Songs](SONGS.md)
