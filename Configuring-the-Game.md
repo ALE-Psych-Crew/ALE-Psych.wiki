@@ -1,7 +1,3 @@
-Got it. Here’s a developer-oriented rewrite. Focus is on precision, usage context, and technical notes:
-
----
-
 # Configuring the Game
 
 ALE Psych supports runtime configuration through a `data.json` file located in the root of your mod. This file overrides defaults in the Engine without requiring code changes.
@@ -112,7 +108,3 @@ Path: `mods/modName/data.json`
   "discordID": "123456789012345678"
 }
 ```
-
----
-
-Do you want me to also add **implementation notes** (e.g. which Haxe classes read these values and how they are applied at runtime)?
