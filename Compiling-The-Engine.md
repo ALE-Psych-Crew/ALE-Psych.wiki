@@ -22,6 +22,6 @@ Or use the included script:
 
 ```
 
-compile.bat
+[compile](compile.bat)
 
 ```
