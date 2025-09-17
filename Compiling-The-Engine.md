@@ -20,5 +20,5 @@ lime test windows
 
 Or use the included script:
 
-[Download compile.bat](https://github.com/ALE-Psych-Crew/ALE-Psych/raw/main/compile.bat)
+[Download compile.bat](https://github.com/ALE-Psych-Crew/ALE-Psych/raw/main/compile.bat?download=1)
 
