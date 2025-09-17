@@ -7,6 +7,7 @@ Instead of using separate `data` and `songs` folders, only the `songs` folder is
 
 Each song must follow this format inside your mod:
 
+```
 mods/
 └─ modName/
    └─ songs/
@@ -23,6 +24,7 @@ mods/
             ├─ haxeScript1.hx
             ├─ luaScript0.lua
             └─ luaScript1.lua
+```
 
 ## Notes
 - Place all charts (`.json` files) inside the `charts` folder.  
