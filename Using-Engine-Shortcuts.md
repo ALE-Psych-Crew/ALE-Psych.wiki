@@ -1,7 +1,18 @@
 # Using Engine Shortcuts
 
-ALE Psych currently has only two shortcuts that can be quite useful. Perhaps more will be added over time to improve the modding experience.
+ALE Psych includes built-in shortcuts to improve testing and debugging while developing mods.
 
-1. `[Ctrl + Shift + M]` To switch Mods
-2. `[F3]` To display more or less information from the FPS Counter
-3. `[Ctrl + 4]` Free Labubu
+## Available Shortcuts
+
+* **Ctrl + Shift + M**
+  Instantly switch between installed mods without restarting the engine.
+
+* **F3**
+  Toggles the FPS counter detail level. Useful for monitoring performance and active states.
+
+---
+
+## Developer Notes
+
+* Future updates may expand the shortcut list. Keep an eye on release notes.
+* If a shortcut conflicts with your system or overlay tools, rebind them at the Settings Menu.
