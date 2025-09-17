@@ -8,9 +8,11 @@
     "If Psych was so good, why wasn’t there a Psych 2?"
 </h2>
 
-Despite being based on it, modding in ALE Psych is not the same as in Psych, so here we will leave a series of things that may be useful.
+Modding in ALE Psych is different from Psych, even though ALE is based on it.  
+Keep these notes in mind:
 
-ALE Psych does not have particularly stable editors, so it is recommended to use the Psych Engine 0.7.3 editors for now.
+- Editors in ALE Psych are unstable.  
+- Use the editors from Psych Engine 0.7.3 for now.  
 
 ## Index
 1. [Compiling The Engine](Compiling-The-Engine)
