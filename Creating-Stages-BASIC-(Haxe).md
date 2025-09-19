@@ -112,6 +112,43 @@ function onBeatHit(b:Int)
 
 ---
 
+### Full Example.Hx
+
+Example of a Stage With A Image and A Spritesheet with a Anim that Repeats Every 2 Beats
+
+```haxe
+import flixel.FlxSprite;
+
+var mySprite:FlxSprite; // animated sprite declared at top (global)
+
+function onCreate()
+{
+    // --- Picture graphic (static PNG) ---
+    var myImage = new FlxSprite(0, 10);
+    myImage.loadGraphic(Paths.image('stages/StageName/MyImage')); // <--- MyImage.png
+    myImage.antialiasing = ClientPrefs.data.antialiasing;
+    myImage.scrollFactor.set(0.99, 0.99); // parallax
+    addBehindGF(myImage); // draw behind characters
+
+    // --- Animated sprite (atlas PNG + XML) ---
+    mySprite = new FlxSprite(-600, 850);
+    mySprite.frames = Paths.getAtlas('stages/StageName/MySheet'); // <--- MySheet.png + MySheet.xml
+    mySprite.animation.addByPrefix('idle', 'IdleAnim', 24, false); // <--- 'IdleAnim' = anim name in XML
+    mySprite.animation.play('idle', true);
+    mySprite.scrollFactor.set(1.7, 1.5);
+    mySprite.antialiasing = ClientPrefs.data.antialiasing;
+    add(mySprite); // draw in front of characters if layering requires
+}
+
+function onBeatHit(b:Int)
+{
+    // Re-trigger the short idle every 2 beats
+    if (b % 2 == 0)
+        mySprite.animation.play('idle', true);
+}
+```
+---
+
 ## Summary
 
 * **.json** → positions, zoom, camera.
