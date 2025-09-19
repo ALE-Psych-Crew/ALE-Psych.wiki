@@ -26,7 +26,6 @@ Modding in ALE Psych is different from Psych, even though ALE is based on it. Re
 1. [Adding Songs](Adding-Songs)
 2. [Creating and Modifying Menus/States](Creating-and-Modifying-Menus-States)
 3. [Creating and Modifying Submenus/Substates](Creating-and-Modifying-Submenus-Substates)
-4. [Creating Stages Basics (Haxe)](Creating-Stages-BASICS-(Haxe))
 
 ### Extending the Engine
 
