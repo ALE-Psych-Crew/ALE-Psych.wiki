@@ -43,7 +43,7 @@ The JSON file defines where characters spawn and how the camera behaves.
 
 * **defaultZoom** → camera zoom level.
 * **boyfriend / girlfriend / opponent** → character positions.
-* \**camera\_* \*\* → offsets for each character’s camera.
+* **camera\_character** → offsets for each character’s camera.
 * **hide\_girlfriend** → `true` removes GF from the stage.
 * **camera\_speed** → how quickly the camera moves.
 
