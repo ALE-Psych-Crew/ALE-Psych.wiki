@@ -10,9 +10,6 @@
 
 Modding in ALE Psych is different from Psych, even though ALE is based on it. Read this first:
 
-* Editors in ALE Psych are unstable.
-* Use the editors from Psych Engine 0.7.3 for now.
-
 ## Index
 
 ### Setup
