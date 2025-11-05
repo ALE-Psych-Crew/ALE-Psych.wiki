@@ -7,8 +7,14 @@ ALE Psych includes built-in shortcuts to improve testing and debugging while dev
 * **Ctrl + Shift + M**
   Instantly switch between installed mods without restarting the engine.
 
+* **Ctrl + Shift + M**
+  Restarts the game and reloads the configuration files.
+
 * **F3**
   Toggles the FPS counter detail level. Useful for monitoring performance and active states.
+
+* **F2**
+  Displays the game console to help monitor what the engine is doing.
 
 ---
 
