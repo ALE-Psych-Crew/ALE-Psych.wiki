@@ -25,7 +25,7 @@ Modding in ALE Psych is different from Psych, even though ALE is based on it. Re
 3. [Creating and Modifying Submenus/Substates](Creating-and-Modifying-Submenus-Substates)
 
 ### Rescources
-1. [Lua API documentation](docs/lua/Home.md) for scripting reference.
+1. [Lua API documentation](https://github.com/ALE-Psych-Crew/ALE-Psych/blob/main/docs/lua/Home.md) for scripting reference.
 
 ### Extending the Engine
 
