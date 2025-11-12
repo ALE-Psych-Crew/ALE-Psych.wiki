@@ -17,6 +17,7 @@ mods/
       MyEvent.txt     ← Description for the Chart Editor
 ```
 
+
 * **`.lua` or `.hx`**: Script containing callbacks for the event logic (use one or the other).
 * **`.txt`**: Optional text file that provides documentation in the Chart Editor.
 
