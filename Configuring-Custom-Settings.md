@@ -1,24 +1,164 @@
-# Mod Options Guide (for `options.json`)
+# Mod Options Guide
 
-This guide will help you set up custom settings for your mod using a file called `options.json`. These settings show up in the Options menu and can do different things like toggles, sliders, or opening menus.
+This guide explains how to make your own settings using a file called `options.json`. You can add buttons, sliders, or menus to the Options screen without changing any engine code.
 
 ---
 
-## Where to Put the File
+## Where to Put Your File
 
-Save your file at:
+Save your `options.json` in this folder:
 
 ```
 mods/<YourModFolder>/options.json
 ```
 
-When your mod is active, this file will be used instead of the default one. If you want the normal settings too, copy the default `assets/options.json` and add your stuff.
+If your mod is active, the game will use your version instead of the one in the base game. If you still want the default settings, copy the `assets/options.json` file and add your stuff to it.
 
 ---
 
-## Example File with Everything
+## What the File Looks Like
 
-Here’s a full base working `options.json` that shows every type of option and uses multiple categories.
+Your file is made of "categories," and each category has a list of settings.
+
+```json
+{
+  "categories": [
+    {
+      "name": "Menu Title",
+      "options": [ { "name": "Setting Name", ... } ]
+    }
+  ]
+}
+```
+
+### Making a Category
+
+A category is like a section in the settings menu. It needs:
+
+* `name`: The title shown in the menu
+* `options`: The settings in that category
+
+Example:
+
+```json
+{
+  "name": "Audio",
+  "options": [
+    {
+      "name": "Music",
+      "description": "Turn music on or off",
+      "type": "bool",
+      "variable": "musicOn",
+      "initialValue": true
+    }
+  ]
+}
+```
+
+---
+
+## Types of Settings
+
+All settings need:
+
+* `name`: What it's called
+* `description`: Shows at the bottom when you pick it
+* `type`: What kind of setting it is
+* `initialValue`: What the setting starts as
+* `platform`: (optional) Only shows on "desktop" or "mobile"
+
+### On/Off Toggle (`bool`)
+
+```json
+{
+  "type": "bool",
+  "variable": "flashWarning",
+  "initialValue": false
+}
+```
+
+### Whole Number Slider (`integer`)
+
+```json
+{
+  "type": "integer",
+  "variable": "framerate",
+  "min": 30,
+  "max": 240,
+  "change": 1,
+  "initialValue": 60
+}
+```
+
+### Decimal Slider (`float`)
+
+```json
+{
+  "type": "float",
+  "variable": "noteScale",
+  "min": 0.5,
+  "max": 1.5,
+  "change": 0.05,
+  "decimals": 2,
+  "initialValue": 1.0
+}
+```
+
+### Choose from a List (`string`)
+
+```json
+{
+  "type": "string",
+  "variable": "laneColor",
+  "strings": ["Classic", "Pastel", "Contrast"],
+  "initialValue": "Classic"
+}
+```
+
+### Open a New Menu (`state` or `substate`)
+
+```json
+{
+  "type": "state",
+  "path": "PracticeMenuState",
+  "scripted": true
+}
+```
+
+```json
+{
+  "type": "substate",
+  "path": "GraphicsPresetSubState",
+  "scripted": false,
+  "platform": "desktop"
+}
+```
+
+* Use `scripted: true` to load a script file from your mod.
+* Use `scripted: false` to load a menu made with Haxe.
+* You can also add `stateData` to pass extra info to the new screen.
+
+---
+
+## Fixing Problems
+
+* **Setting doesn’t show up?**
+
+  * Make sure your file has a `categories` array and each option has all the needed info.
+
+* **Value doesn’t do anything?**
+
+  * Your code must **read the setting and use it**. The game won’t do that for you.
+
+* **Wrong platform?**
+
+  * The platform must be written as `"desktop"` or `"mobile"`, all lowercase.
+
+---
+
+## Full Example File
+
+Here’s a complete working file you can use as a base:
 
 ```json
 {
@@ -172,86 +312,3 @@ Here’s a full base working `options.json` that shows every type of option and 
     ]
 }
 ```
-
----
-
-## What Each Option Type Needs
-
-### All Option Types Have:
-
-* `name`: The title shown in the menu
-* `description`: Text that shows below when you hover/select it
-* `type`: The kind of setting
-* `platform`: Optional, limits to `desktop` or `mobile`
-* `initialValue`: The first value it uses if no save exists
-
-### `bool` (on/off)
-
-```json
-{
-  "type": "bool",
-  "variable": "flashWarning",
-  "initialValue": false
-}
-```
-
-### `integer` (whole number slider)
-
-```json
-{
-  "type": "integer",
-  "variable": "framerate",
-  "min": 30,
-  "max": 240,
-  "change": 1,
-  "initialValue": 60
-}
-```
-
-### `float` (decimal slider)
-
-```json
-{
-  "type": "float",
-  "variable": "noteScale",
-  "min": 0.5,
-  "max": 1.5,
-  "change": 0.05,
-  "decimals": 2,
-  "initialValue": 1.0
-}
-```
-
-### `string` (pick from list)
-
-```json
-{
-  "type": "string",
-  "variable": "laneColor",
-  "strings": ["Classic", "Pastel", "Contrast"],
-  "initialValue": "Classic"
-}
-```
-
-### `state` / `substate` (open a new menu)
-
-```json
-{
-  "type": "state",
-  "path": "PracticeModeState",
-  "scripted": true
-}
-```
-
-```json
-{
-  "type": "substate",
-  "path": "GraphicsPresetSubState",
-  "scripted": false,
-  "platform": "desktop"
-}
-```
-
-* `scripted: true` loads a script file (`.hx` or `.lua`) from your mod folder
-* `scripted: false` loads a real Haxe class from the game
-* You can also add `stateData` to send info into the state or substate if your script needs it
