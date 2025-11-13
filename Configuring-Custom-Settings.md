@@ -182,7 +182,7 @@ Here’s a full base working `options.json` that shows every type of option and 
 * `name`: The title shown in the menu
 * `description`: Text that shows below when you hover/select it
 * `type`: The kind of setting
-* `platform`: Optional — limits to `desktop` or `mobile`
+* `platform`: Optional, limits to `desktop` or `mobile`
 * `initialValue`: The first value it uses if no save exists
 
 ### `bool` (on/off)
