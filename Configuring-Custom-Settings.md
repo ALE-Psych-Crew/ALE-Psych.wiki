@@ -136,7 +136,6 @@ All settings need:
 
 * Use `scripted: true` to load a script file from your mod.
 * Use `scripted: false` to load a menu made with Haxe.
-* You can also add `stateData` to pass extra info to the new screen.
 
 ---
 
