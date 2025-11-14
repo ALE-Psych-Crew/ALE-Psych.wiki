@@ -30,5 +30,5 @@ Modding in ALE Psych is different from Psych, even though ALE is based on it. Re
 ### Extending the Engine
 
 1. [Creating Custom Modules/Classes](Creating-Custom-Modules-Classes)
-2. [Modifying Options](Configuring-# ## # Custom-Settings)
+2. [Modifying Options](Configuring-Custom-Settings)
 3. [Modifying Credits](Modifying-Credits)
