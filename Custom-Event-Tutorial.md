@@ -6,12 +6,12 @@ This guide explains how **ALE Psych** handles custom events defined in mod folde
 
 ## Directory Structure
 
-Custom event scripts go inside the `custom_events/` folder of your mod:
+Custom event scripts go inside the `events/` folder of your mod:
 
 ```
 mods/
   your-mod/
-    custom_events/
+    events/
       MyEvent.lua     ← Lua version (ONLY CHOOSE ONE)
       MyEvent.hx      ← HScript version (ONLY CHOOSE ONE)
       MyEvent.txt     ← Description for the Chart Editor
@@ -21,13 +21,13 @@ mods/
 * **`.lua` or `.hx`**: Script containing callbacks for the event logic (use one or the other).
 * **`.txt`**: Optional text file that provides documentation in the Chart Editor.
 
-The engine scans the current song's event list during `PlayState` creation and loads a script from `custom_events/<eventName>` for each unique custom event name. The script filename must exactly match the event name used in the chart.
+The engine scans the current song's event list during `PlayState` creation and loads a script from `events/<eventName>` for each unique custom event name. The script filename must exactly match the event name used in the chart.
 
 ---
 
 ## Chart Editor Descriptions
 
-To help chart authors, the engine reads any `.txt` files in the `custom_events/` folder of the active mod and pairs them with the matching event name.
+To help chart authors, the engine reads any `.txt` files in the `events/` folder of the active mod and pairs them with the matching event name.
 
 Each `.txt` file should briefly describe:
 
@@ -172,7 +172,7 @@ These calls reuse the same pipeline as charted events, so your event script’s 
 
 ## Summary
 
-* Custom events are stored in `custom_events/` and matched by filename.
+* Custom events are stored in `events/` and matched by filename.
 * You can use Lua **or** HScript for event logic.
 * Use `.txt` files for Chart Editor descriptions.
 * Events can be triggered manually or from charts.
