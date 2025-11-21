@@ -32,3 +32,4 @@ Modding in ALE Psych is different from Psych, even though ALE is based on it. Re
 1. [Creating Custom Modules/Classes](Creating-Custom-Modules-Classes)
 2. [Modifying Options](Modifying-Options)
 3. [Modifying Credits](Modifying-Credits)
+4. [Debug Panel Configuration](Debug-Panel-Configuration)
